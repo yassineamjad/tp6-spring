@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><title>Utilisateur</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/users">Retour aux utilisateurs</a></nav>
+<main><h1 th:text="${id == null} ? 'Ajouter un utilisateur' : 'Modifier un utilisateur'">Utilisateur</h1>
+<form method="post" th:object="${form}" th:action="${id == null} ? @{/users/new} : @{/users/{id}/edit(id=${id})}">
+<p th:each="error : ${#fields.globalErrors()}" th:text="${error}" role="alert"></p>
+<label>Nom<input th:field="*{name}" required><small th:errors="*{name}"></small></label>
+<label>Identifiant<input th:field="*{username}" required><small th:errors="*{username}"></small></label>
+<label>Email<input type="email" th:field="*{email}" required><small th:errors="*{email}"></small></label>
+<button>Enregistrer</button></form>
+</main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><title>Bibliothèque</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/users">Utilisateurs</a><a href="/bibliotheque">Bibliothèque</a></nav>
+<main><h1>Bibliothèque</h1><p th:if="${error}" th:text="${error}" role="alert"></p>
+<h2>Activité</h2><dl><dt>Catalogue</dt><dd th:text="${stats.livres}"></dd><dt>Disponibles</dt><dd th:text="${stats.disponibles}"></dd>
+<dt>Emprunts</dt><dd th:text="${stats.emprunts}"></dd><dt>Retours en retard</dt><dd th:text="${#numbers.formatDecimal(stats.tauxRetard,1,1)} + ' %'"></dd></dl>
+<ul><li th:each="row : ${stats.parMois}" th:text="${row.key} + ' · ' + ${row.value}"></li></ul>
+<ul><li th:each="row : ${stats.parAuteur}" th:text="${row.key} + ' · ' + ${row.value}"></li></ul>
+<h2>Catalogue</h2><a href="/bibliotheque/livres/new">Ajouter un livre</a>
+<form method="get" action="/bibliotheque">
+<label>Catégorie<input name="categorie" th:value="${filterCategory}"></label>
+<label>Auteur<select name="auteur"><option value="">Tous</option><option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.nom}" th:selected="${a.id == filterAuthor}"></option></select></label>
+<label>Disponibilité<select name="disponible"><option value="">Toutes</option>
+<option value="true" th:selected="${filterAvailable == true}">Disponible</option><option value="false" th:selected="${filterAvailable == false}">Emprunté</option></select></label>
+<button>Filtrer le catalogue</button></form>
+<table><thead><tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>Disponibilité</th></tr></thead><tbody>
+<tr th:each="book : ${books}"><td><a th:href="@{/bibliotheque/livres/{id}(id=${book.id})}" th:text="${book.titre}"></a></td>
+<td th:text="${book.auteur}"></td><td th:text="${book.categorie}"></td><td th:text="${book.disponible} ? 'Disponible' : 'Emprunté'"></td></tr></tbody></table>
+<h2>Auteurs</h2><a href="/bibliotheque/auteurs/new">Ajouter un auteur</a>
+<ul><li th:each="a : ${authors}"><a th:href="@{/bibliotheque/auteurs/{id}(id=${a.id})}" th:text="${a.nom}"></a></li></ul>
+<h2>Emprunts</h2><a href="/bibliotheque/emprunts/new">Ajouter un emprunt</a>
+<form method="get" action="/bibliotheque"><label>Statut<select name="statut"><option value="">Tous</option>
+<option th:each="state : ${ {'EN_COURS','EN_RETARD','RETOURNE'} }" th:text="${state}" th:selected="${state == filterStatus}"></option></select></label>
+<label>Depuis<input name="depuis" type="date" th:value="${filterFrom}"></label><label>Jusqu’au<input name="jusque" type="date" th:value="${filterTo}"></label>
+<button>Filtrer les emprunts</button></form>
+<table><thead><tr><th>Livre</th><th>Emprunt</th><th>Retour prévu</th><th>Statut</th></tr></thead><tbody>
+<tr th:each="loan : ${loans}"><td><a th:href="@{/bibliotheque/emprunts/{id}(id=${loan.id})}" th:text="${loan.titre}"></a></td>
+<td th:text="${loan.debut}"></td><td th:text="${loan.prevue}"></td><td th:text="${loan.statut}"></td></tr></tbody></table>
+</main></body></html>

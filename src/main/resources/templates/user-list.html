@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><title>Utilisateurs</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/users">Utilisateurs</a><a href="/bibliotheque">Bibliothèque</a></nav>
+<main><h1>Utilisateurs</h1><a href="/users/new">Ajouter un utilisateur</a>
+<table><thead><tr><th>Nom</th><th>Identifiant</th><th>Email</th><th>Actions</th></tr></thead><tbody>
+<tr th:each="user : ${users}"><td th:text="${user.name}"></td><td th:text="${user.username}"></td><td th:text="${user.email}"></td>
+<td><a th:href="@{/users/{id}/edit(id=${user.id})}">Modifier</a>
+<form method="post" th:action="@{/users/{id}/delete(id=${user.id})}"><button>Supprimer</button></form></td></tr>
+</tbody></table></main></body></html>

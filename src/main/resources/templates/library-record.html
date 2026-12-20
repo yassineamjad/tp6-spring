@@ -1,0 +1,29 @@
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><title>Fiche de bibliothèque</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/bibliotheque">Retour à la bibliothèque</a></nav>
+<main><h1 th:text="${section == 'livres' ? 'Livre' : (section == 'auteurs' ? 'Auteur' : 'Emprunt')}"></h1>
+<p th:if="${notice}" th:text="${notice}" role="status"></p>
+<form th:if="${editing}" method="post" th:action="${id == null} ? @{/bibliotheque/{section}/new(section=${section})} : @{/bibliotheque/{section}/{id}/edit(section=${section},id=${id})}">
+<th:block th:if="${section == 'auteurs'}"><label>Nom<input name="nom" th:value="${record?.nom}" required></label>
+<label>Nationalité<input name="nationalite" th:value="${record?.nationalite}" required></label></th:block>
+<th:block th:if="${section == 'livres'}"><label>Titre<input name="titre" th:value="${record?.titre}" required></label>
+<label>ISBN<input name="isbn" th:value="${record?.isbn}" required></label><label>Catégorie<input name="categorie" th:value="${record?.categorie}" required></label>
+<label>Parution<input name="dateParution" type="date" th:value="${record?.date}" required></label>
+<label>Auteur<select name="auteur" required><option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.nom}" th:selected="${a.id == record?.auteurId}"></option></select></label></th:block>
+<th:block th:if="${section == 'emprunts'}">
+<label>Livre<select name="livre" required><option th:each="b : ${books}" th:value="${b.id}" th:text="${b.titre}" th:selected="${b.id == record?.livreId}"></option></select></label>
+<label>Date d’emprunt<input name="dateEmprunt" type="date" th:value="${record?.debut}" required></label>
+<label>Retour prévu<input name="dateRetourPrevue" type="date" th:value="${record?.prevue}" required></label>
+<label>Retour réel<input name="dateRetourReelle" type="date" th:value="${record?.retour}"></label></th:block>
+<button>Enregistrer</button></form>
+<section th:if="${!editing}">
+<dl th:switch="${section}">
+<th:block th:case="'auteurs'"><dt>Nom</dt><dd th:text="${record.nom}"></dd><dt>Nationalité</dt><dd th:text="${record.nationalite}"></dd></th:block>
+<th:block th:case="'livres'"><dt>Titre</dt><dd th:text="${record.titre}"></dd><dt>ISBN</dt><dd th:text="${record.isbn}"></dd>
+<dt>Catégorie</dt><dd th:text="${record.categorie}"></dd><dt>Parution</dt><dd th:text="${record.date}"></dd>
+<dt>Auteur</dt><dd th:text="${record.auteur}"></dd><dt>Disponible</dt><dd th:text="${record.disponible} ? 'Oui' : 'Non'"></dd></th:block>
+<th:block th:case="'emprunts'"><dt>Livre</dt><dd th:text="${record.titre}"></dd><dt>Emprunt</dt><dd th:text="${record.debut}"></dd>
+<dt>Retour prévu</dt><dd th:text="${record.prevue}"></dd><dt>Retour réel</dt><dd th:text="${record.retour}"></dd><dt>Statut</dt><dd th:text="${record.statut}"></dd></th:block>
+</dl>
+<a th:href="@{/bibliotheque/{section}/{id}/edit(section=${section},id=${id})}">Modifier</a>
+<form method="post" th:action="@{/bibliotheque/{section}/{id}/delete(section=${section},id=${id})}"><button>Supprimer</button></form>
+</section></main></body></html>
